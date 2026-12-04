@@ -4,6 +4,7 @@ import java.util.HashMap;
 import java.util.Random;
 
 public class GameDatabase {
+    int prevRandomNum=0;
      HashMap<Integer, HashMap<String, String>> words = new HashMap<>();
  HashMap <String ,String>selected =new HashMap<>();
  
@@ -169,6 +170,13 @@ words.get(50).put("LIGHTNING", "A bright electrical flash during a storm");
         
         Random random =new Random();
         int randNum=random.nextInt(50)+1;
+     
+    while (prevRandomNum == randNum) {
+        randNum = random.nextInt(50) + 1;
+    }
+
+    prevRandomNum = randNum;
+        
 
         return  randNum;
     }
@@ -176,12 +184,14 @@ words.get(50).put("LIGHTNING", "A bright electrical flash during a storm");
     public  HashMap<String, String> getWord()
     {
       int randNum=generateRandomNum();
+     
         String word;
         String hint;
 
             
-     
+        selected.clear();
              selected.putAll(words.get(randNum));
+          
             //  word = selected.keySet().iterator().next();
             //  hint=selected.get(word);
             return  selected;

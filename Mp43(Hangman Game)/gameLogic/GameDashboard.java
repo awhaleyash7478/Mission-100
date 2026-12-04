@@ -21,6 +21,7 @@ public class GameDashboard {
         System.out.println("1.Start          2.Exit");
     try {
         ch=sc.nextInt();
+         sc.nextLine();
 
     } catch (Exception e) {
        System.out.println("Pls enter the valid  option");
@@ -29,8 +30,8 @@ public class GameDashboard {
     }
     if(ch==1)
     {
-        StartGame startGame=new StartGame();
-       startGame.hangman();
+        StartGame startGame=new StartGame(sc);
+       startGame.displayWord();
     }else if(ch==2)
     {
         return ;
