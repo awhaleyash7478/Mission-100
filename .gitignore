@@ -69,3 +69,16 @@ Testing/
 .cache/
 .class
 *.class
+compile and run folder.txt
+compile and run folder
+
+# IntelliJ settings
+.idea/
+*.iml
+
+# Compiled Java files
+out/
+*.class
+
+# VS Code settings (optional)
+.vscode/
