@@ -8,6 +8,8 @@ import threads.ManageTimer;
 
 public class StartGame {
     int count =0;
+    HangManFigure hangManFigure=new HangManFigure();
+
     
     ArrayList<Integer> storedTime=new ArrayList<>();
     Scanner sc;
@@ -21,39 +23,73 @@ public class StartGame {
 
     HashMap <String ,String>selected=new HashMap<>();
     
-
+int lives=3;
     public void displayWord()
     {
         int flag=0;
         String word;
         String hint;
-        int lives=3;
-        System.out.println("-----HangMan-----\n");
+        
+      //   System.out.println("-----HangMan-----\n");
+      //   hangManFigure.decideFigure(lives);
+        
        selected=gameDatabase.getWord();
        word=selected.keySet().iterator().next();
        hint=selected.get(word);
 
-       System.out.println("the word: "+word+"and hint : "+hint);
-       int length=word.length();
+      //  System.out.println("the word: "+word+"and hint : "+hint);
+      //  int length=word.length();
        
-       for(int i=1;i<=length;i++)
-       {
-        System.out.print("_ ");
+      //  for(int i=1;i<=length;i++)
+      //  {
+      //   System.out.print("_ ");
 
-       }
-       System.out.println("\n[hint: "+hint+"]");
-       System.out.println("\nTime: 15 sec");
+      //  }
+      //  System.out.println("\n[hint: "+hint+"]");
+      //  System.out.println("\nTime: 15 sec");
        
-       System.out.print("\nLives: ");
-       for(int i=0;i<lives;i++)
-       {
-        System.out.print("* ");
-       }
+      //  System.out.print("\nLives: ");
+      //  for(int i=0;i<lives;i++)
+      //  {
+      //   System.out.print("* ");
+
+      //  }
+      System.out.println("\n======================================");
+System.out.println("             H A N G M A N           ");
+System.out.println("======================================\n");
+
+hangManFigure.decideFigure(lives);
+
+System.out.println("--------------------------------------");
+System.out.print("  WORD : ");
+
+int length = word.length();
+
+for(int i = 1; i <= length; i++)
+{
+    System.out.print("_  ");
+}
+
+System.out.println("\n--------------------------------------");
+System.out.println("  HINT : " + hint);
+System.out.println("--------------------------------------");
+
+System.out.println("  TIME : 15 seconds");
+
+System.out.print("  LIVES: ");
+for(int i = 0; i < lives; i++)
+{
+    System.out.print("*  ");
+}
+
+System.out.println("\n======================================");
+System.out.println("             YOUR TURN!               ");
+System.out.println("======================================\n");
            manageTimer=new ManageTimer();
 
             manageTimer.setDaemon(true);
        manageTimer.start();
-       System.out.println("hey hey babes its here");
+      
        if(flag==1)
         {
             displayWord();
@@ -75,12 +111,13 @@ public class StartGame {
     }
     public void manageResponse(String word)
     {
-
+      
         String answer;
         while(true)
         {
-        
+         
         System.out.print("\nYour Answer: ");
+      
        
         answer=sc.nextLine();
 
@@ -90,6 +127,7 @@ public class StartGame {
             count++;
             
          storedTime.add(time);
+         hangManFigure.decideFigure(lives);
              System.out.println("hurrah..!");
              manageTimer.interrupt();
             System.out.println("------------------------");
@@ -101,17 +139,21 @@ public class StartGame {
              System.out.println("\n1.Next Word     2.Exit");
              try {
                 choice=sc.nextInt();
+                sc.nextLine();
              } catch (Exception e) {
                 System.out.println("Pls enter the valid choice");
                 continue;
              }  
              if(choice==1)
              {
+               lives=3;
+               System.out.println("hey lives reseted");
                 displayWord();
              }else if(choice==2)
              {
                  gameHistory. viewHistory(count,storedTime);
-                return ;
+                lives=3;
+                 return ;
              }else 
              {
                 System.out.println("Pls enter the valid choice");
@@ -122,6 +164,20 @@ public class StartGame {
           
         }else 
         {
+         if(lives==0)
+         {
+            System.out.println("----------------");
+            System.out.println("  Game Over");
+            System.out.println("----------------");
+             hangManFigure.decideFigure(lives);
+             return ;
+         }else 
+         {
+         lives--;
+         }
+         hangManFigure.decideFigure(lives);
+            
+          
           
             System.out.println("Oops..!");
              System.out.println("------------------------");
@@ -137,17 +193,21 @@ public class StartGame {
              System.out.println("\n1.Next Word     2.Exit");
              try {
                 choice=sc.nextInt();
+                 sc.nextLine();
              } catch (Exception e) {
                 System.out.println("Pls enter the valid choice");
                 continue;
              }  
              if(choice==1)
              {
+               lives=3;
                 displayWord();
              }else if(choice==2)
              {
                gameHistory. viewHistory(count,storedTime);
-                return ;
+               System.out.println("hey lives reseted");
+              lives=3;
+               return ;
              }else 
              {
                 System.out.println("Pls enter the valid choice");
