@@ -37,7 +37,7 @@ int lives=3;
        word=selected.keySet().iterator().next();
        hint=selected.get(word);
 
-      //  System.out.println("the word: "+word+"and hint : "+hint);
+        System.out.println("the word: "+word+"and hint : "+hint);
       //  int length=word.length();
        
       //  for(int i=1;i<=length;i++)
@@ -120,6 +120,15 @@ System.out.println("======================================\n");
       
        
         answer=sc.nextLine();
+        if(manageTimer.actualTime==0)
+        {
+    System.out.println("\n-----------");
+   
+            System.out.println("Time Over..!");
+              System.out.println("-----------");
+              manageTimer.interrupt();
+              return ;
+        }
 
         if(answer.toUpperCase().equals(word))
         {
@@ -147,12 +156,15 @@ System.out.println("======================================\n");
              if(choice==1)
              {
                lives=3;
-               System.out.println("hey lives reseted");
+               // System.out.println("hey lives reseted");
+               manageTimer.interrupt();
+               // System.out.println("hey thread is interruted");
                 displayWord();
              }else if(choice==2)
              {
                  gameHistory. viewHistory(count,storedTime);
                 lives=3;
+               //  System.out.println("hey hey hey 1");
                  return ;
              }else 
              {
@@ -169,13 +181,15 @@ System.out.println("======================================\n");
             System.out.println("----------------");
             System.out.println("  Game Over");
             System.out.println("----------------");
-             hangManFigure.decideFigure(lives);
+            //  hangManFigure.decideFigure(lives);
+             manageTimer.interrupt();
              return ;
          }else 
          {
          lives--;
+            hangManFigure.decideFigure(lives);
          }
-         hangManFigure.decideFigure(lives);
+      
             
           
           
@@ -201,11 +215,14 @@ System.out.println("======================================\n");
              if(choice==1)
              {
                lives=3;
+               manageTimer.interrupt();
+                 System.out.println("hey thread is interruted");
                 displayWord();
              }else if(choice==2)
              {
                gameHistory. viewHistory(count,storedTime);
-               System.out.println("hey lives reseted");
+              // System.out.println("hey lives reseted");
+               // System.out.println("hey hey hey 2");
               lives=3;
                return ;
              }else 

@@ -26,7 +26,7 @@ System.out.println("      |");
 System.out.println("      |");
 System.out.println("=========");
     System.out.println("Ouch! That hurts!");
-        }else if(lives==2)
+        }else if(lives==1)
         {
             System.out.println("  +---+");
 System.out.println("  |   |");
@@ -47,6 +47,7 @@ System.out.println("      |");
 System.out.println("      |");
 System.out.println("=========");
  System.out.println("Game Over! I'm gone!");
+ return ;
         }
         
     }

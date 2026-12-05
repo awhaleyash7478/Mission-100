@@ -13,6 +13,7 @@ public class GameHistory {
         System.out.println("Worst time: "+worstTime);
 
         System.out.println("\n-------Enjoy..!---------");
+        return ;
     }
 
 }
