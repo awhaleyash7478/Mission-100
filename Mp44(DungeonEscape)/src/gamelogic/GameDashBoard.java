@@ -39,6 +39,11 @@ public class GameDashBoard {
             case 2:
                      new PlayGuide().viewGuide();
                 break;
+
+            case 3:
+                //will work on it
+                break;
+                
          
             default:
                 System.out.println("Pls enter the valid  choice");

@@ -1,1 +1,10 @@
-yash
+#Player Information
+#Mon Dec 07 16:56:55 IST 2026
+armor=None
+experience=0
+gold=0
+health=100
+level=1
+name=yashuuuu
+stamina=80
+weapon=Rusty Sword
