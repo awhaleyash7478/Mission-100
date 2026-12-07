@@ -1,0 +1,71 @@
+DUNGEON ESCAPE
+
+HOW TO PLAY
+
+Mission: Escape the Dungeon Alive!
+
+YOUR OBJECTIVE
+
+You are trapped inside an ancient dungeon. Explore its chambers, defeat dangerous creatures, 
+discover hidden treasures, solve puzzles and find the exit.
+
+Your ultimate goal is to escape the dungeon alive!
+
+1. MOVEMENT CONTROLS
+
+- T – Move Up
+- B – Move Down
+- L – Move Left
+- R – Move Right
+- E – Interact with objects
+- M – View Dungeon Map
+
+2. PLAYER CONTROLS
+
+- I – Open Inventory
+- C – View Character Status
+- H – Display Help
+
+3. COMBAT CONTROLS
+
+When you encounter an enemy, choose your action:
+
+- 1 – Normal Attack
+- 2 – Heavy Attack
+- 3 – Defend
+- 4 – Use Health Potion
+- 5 – Escape from Battle
+
+4. INVENTORY AND ITEMS
+
+- Collect weapons, potions, keys and other useful objects.
+- Health Potions restore your health.
+- Weapons help you defeat enemies.
+- Special items may unlock hidden areas or solve puzzles.
+
+5. HEALTH AND STAMINA
+
+- Health decreases when enemies attack or traps cause damage.
+- Stamina is consumed by certain actions.
+- Manage your resources carefully.
+- If your health reaches zero, you are defeated.
+
+6. EXPLORATION
+
+- Investigate suspicious objects.
+- Search for hidden passages and treasure chests.
+- Find keys and clues to unlock sealed doors.
+- Be careful! Some objects and locations may contain traps.
+
+7. YOUR FINAL MISSION
+
+- Complete the dungeon's quests.
+- Defeat enemies guarding your path.
+- Find keys and solve puzzles.
+- Reach the final exit and escape alive!
+
+---
+
+SURVIVE. EXPLORE. ESCAPE.
+
+Every decision matters. Your survival depends on you.

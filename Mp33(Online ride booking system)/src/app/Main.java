@@ -4,6 +4,7 @@ import java.sql.DriverManager;
 import java.util.Scanner;
 
 import model.*;
+import src.app.Main;
 public class Main
 {
     Admin aa;
