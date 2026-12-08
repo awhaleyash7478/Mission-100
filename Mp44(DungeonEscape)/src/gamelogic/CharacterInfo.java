@@ -104,6 +104,7 @@ public class CharacterInfo {
            int ch=0;
            try {
             ch=sc.nextInt();
+            sc.nextLine();
            } catch (Exception e) {
             System.out.println("Pls enter the valid choice");
             continue;
@@ -113,7 +114,7 @@ public class CharacterInfo {
             viewCommands();
            }else if(ch==2)
            {
-            new  Level1().level1Intro();
+            new  Level1(sc).level1Intro();
            }else 
            {
             System.out.println("Pls enter the valid option");

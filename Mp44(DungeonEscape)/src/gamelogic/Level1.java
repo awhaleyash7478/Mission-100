@@ -1,6 +1,17 @@
 package gamelogic;
 
+import java.util.Scanner;
+
 public class Level1 {
+    int flag=0;
+       int m=0,n=0;
+
+    Scanner sc;
+   
+    public Level1(Scanner sc)
+    {
+        this.sc=sc;
+    }
     public void level1Intro()
     {
         System.out.println("You wake up inside an ancient underground dungeon\n You hear water dripping somewhere nearby.\nThere is a stone passage ahead.");
@@ -10,7 +21,9 @@ public class Level1 {
         System.out.println("HEALTH  : 100/100\nSTAMINA : 80/80\nGOLD    : 0");
 
 
+        System.out.println("hey the flag is: "+flag);
 generateDungeon();
+flag=1;
 
 System.out.println("\nP = Player");
 System.out.println("M = Monster");
@@ -31,22 +44,139 @@ manageMoves();
     }
     public void manageMoves()
     {
-        //manage the player moves
+         
+        
+        String move;
+        while (true) {
+            
+        
+        System.out.print("Your Move: ");
+        move=sc.nextLine();
+        
+     
+        
+
+//  +---+---+---+---+---+
+// |P  |   |#  |M  |   |
+// +---+---+---+---+---+
+// |#  |T  |   |#  |   |
+// +---+---+---+---+---+
+// |   |   |M  |   |E  |
+// +---+---+---+---+---+
+
+   if(move.length()>1 )
+        {
+          System.out.println("Pls enter the valid input");
+continue;
+        }else 
+        {
+            
+           
+            
+if(move.toUpperCase().equals("R"))
+{
+
+    
+    n++;
+    System.out.println("j in r:"+n);
+
+    generateDungeon();
+     System.out.println("control to r");
+
+}else if(move.toUpperCase().equals("L") )
+{
+      
+    n--;
+     System.out.println("j in l:"+n);
+     generateDungeon();
+     System.out.println("control to l");
+    
+}else if(move.toUpperCase().equals("T"))
+{
+
+}else if(move.toUpperCase().equals("B"))
+{
+    m++;
+
+    generateDungeon();
+
+}else 
+{
+    System.out.println("Pls enter the valid move");
+    continue;
+}
+        }
+    }
+
+
+    
+
+
+        
+    }
+    public void wallDisplayMsg()
+    {
+         String star="*";
+                System.out.println("\n"+star.repeat(55));
+                System.out.println("THUD!");
+                System.out.println("Alex tried moving forward, but an ancient stone wall\nblocks the passage.");
+                System.out.println(star.repeat(55));
+                n--;
+               return ;
+    }
+    public void TreasureDisplayMsg()
+    {
+        System.out.println("heydwfwdhgfe gregwr7ewgr7e");
+        m=1;
+        n=1;
     }
 
 public void generateDungeon()
-    {                           
+    {  
+        int treasure=0;
+
+     
+        
+        System.out.println("m:"+m+"n:"+n);
+        if((m==0 && n==2)||(m==1 && n==0) )
+        {
+            wallDisplayMsg();
+            return ;
+        }
+       
+        
+        
+        
         System.out.println("+---+---+---+---+---+");
         for(int i=0;i<3;i++)
         {
             for(int j=0;j<5;j++)
             {
-                if(j==0 && i==0)
+                if(flag==1)
+                {
+                if(i==m && j==n)
+                {
+                     if(i==1 && j==1)
+                    {
+                  treasure=1;
+                  
+                    }
+                    
+                    
+                     System.out.print("|P  ");
+                     continue;
+                    
+                
+            }
+        }
+            
+                if((j==0 && i==0) && flag==0 )
                 {
                      System.out.print("|P  ");
                     
-                }else if((j==2 && i==0) ||((j==0)&&i==1) || (j==3)&&(i==1))
+                 }else if((j==2 && i==0) ||((j==0)&&i==1) || (j==3)&&(i==1))
                 {
+                   
                     System.out.print("|#  ");
                     
                     
@@ -61,13 +191,18 @@ public void generateDungeon()
                     System.out.print("|E  ");
                 }
                 else 
-                {                System.out.print("|   ");
+                {   
+                                 System.out.print("|   ");
                 
             }}
-            System.out.print("|");
+             System.out.print("|");
             System.out.println("\n+---+---+---+---+---+");
         }
-        
+        if(treasure==1)
+        {
+            TreasureDisplayMsg();
+            return ;
+        }
     }
 
 
