@@ -1,9 +1,9 @@
 #Player Information
-#Wed Dec 09 07:09:43 IST 2026
+#Wed Dec 09 16:54:42 IST 2026
 armor=None
 experience=0
 gold=0
-health=100
+health=50
 level=1
 name=yash
 stamina=80

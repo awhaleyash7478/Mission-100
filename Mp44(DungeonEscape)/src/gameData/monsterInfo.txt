@@ -1,0 +1,5 @@
+Enemy       : Cave Goblin
+Level       : 1
+Health      : 40
+Attack      : 8-12
+Defense     : 2

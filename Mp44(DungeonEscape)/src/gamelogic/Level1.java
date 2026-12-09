@@ -2,9 +2,11 @@ package gamelogic;
 
 import java.util.Scanner;
 
+import gamelogic.combatBegins.MonsterController;
+
 public class Level1 {
     int flag=0;
-    
+  
        int m=0,n=0;
 
     Scanner sc;
@@ -13,6 +15,7 @@ public class Level1 {
     {
         this.sc=sc;
     }
+      MonsterController monsterController=new MonsterController(sc);
     public void level1Intro()
     {
         System.out.println("You wake up inside an ancient underground dungeon\n You hear water dripping somewhere nearby.\nThere is a stone passage ahead.");
@@ -89,7 +92,7 @@ if(move.toUpperCase().equals("R"))
     {
         String star="*";
         System.out.println("\n"+star.repeat(40));
-        System.out.println("There is no passage to your left.\nYou cannot leave the dungeon boundary.");
+        System.out.println("There is no passage to your left.");
         System.out.println(star.repeat(40));
         n=4;
         generateDungeon();
@@ -127,13 +130,35 @@ if(move.toUpperCase().equals("R"))
 }else if(move.toUpperCase().equals("T"))
 {
   m--;
+  if(m<0)
+  {
+     String star="*";
+        System.out.println("\n"+star.repeat(40));
+        System.out.println("There is no passage to your left.");
+        System.out.println(star.repeat(40));
+        m=0;
+        generateDungeon();
+        
+  }else 
+  {
   generateDungeon();
+  }
 }else if(move.toUpperCase().equals("B"))
 {
     m++;
-
+    if(m>2)
+    {
+ String star="*";
+        System.out.println("\n"+star.repeat(40));
+        System.out.println("There is no passage to your left.");
+        System.out.println(star.repeat(40));
+        m=2;
+        generateDungeon();
+    }
+else 
+{
     generateDungeon();
-
+}
 }else 
 {
     System.out.println("Pls enter the valid move");
@@ -146,6 +171,17 @@ if(move.toUpperCase().equals("R"))
     
 
 
+        
+    }
+    public void monsterDisplayMsg()
+    {
+        String star="*";
+        System.out.println();
+        System.out.println(star.repeat(25));
+        System.out.println("A CAVE GOBLIN HAS APPEARED!");
+         System.out.println(star.repeat(25));
+         monsterController.monsterDetails();
+     
         
     }
     public void wallDisplayMsg()
@@ -213,6 +249,10 @@ public void generateDungeon()
                     {
                         wallDisplayMsg();
                         return ;
+                    }else if((m==0 && n==3)||(m==2 &&n==2))
+                    {
+                        monsterDisplayMsg();
+                    return ;
                     }
                     
                     
