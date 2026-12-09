@@ -4,6 +4,7 @@ import java.util.Scanner;
 
 public class Level1 {
     int flag=0;
+    
        int m=0,n=0;
 
     Scanner sc;
@@ -76,8 +77,24 @@ continue;
 if(move.toUpperCase().equals("R"))
 {
 
-    
-    n++;
+    if(n==0 && m==1)
+    {
+    n=1;
+    }else 
+    {
+        n++;
+    }
+       System.out.println("hey the current value of n: "+n);
+     if(n>4)
+    {
+        String star="*";
+        System.out.println("\n"+star.repeat(40));
+        System.out.println("There is no passage to your left.\nYou cannot leave the dungeon boundary.");
+        System.out.println(star.repeat(40));
+        n=4;
+        generateDungeon();
+        continue;
+    }
     System.out.println("j in r:"+n);
 
     generateDungeon();
@@ -85,15 +102,32 @@ if(move.toUpperCase().equals("R"))
 
 }else if(move.toUpperCase().equals("L") )
 {
-      
+     
+      if(n>0)
+      {
+        
     n--;
+      }
+    else 
+    {
+        String star="*";
+        System.out.println("\n"+star.repeat(40));
+        System.out.println("There is no passage to your left.");
+        System.out.println(star.repeat(40));
+        n=0;
+         generateDungeon();
+        continue;
+    }
+    
+    System.out.println("hey the current value of n: "+n);
      System.out.println("j in l:"+n);
      generateDungeon();
      System.out.println("control to l");
     
 }else if(move.toUpperCase().equals("T"))
 {
-
+  m--;
+  generateDungeon();
 }else if(move.toUpperCase().equals("B"))
 {
     m++;
@@ -121,14 +155,29 @@ if(move.toUpperCase().equals("R"))
                 System.out.println("THUD!");
                 System.out.println("Alex tried moving forward, but an ancient stone wall\nblocks the passage.");
                 System.out.println(star.repeat(55));
+               if(n>0)
+               {
+               
                 n--;
-               return ;
+                generateDungeon();
+               }else 
+               {
+                
+                if(m==1 &&n==0)
+                {
+                    
+                    n=1;
+                    generateDungeon();
+                }
+               }
+              
+               
     }
     public void TreasureDisplayMsg()
     {
-        System.out.println("heydwfwdhgfe gregwr7ewgr7e");
-        m=1;
-        n=1;
+        System.out.println("treasure msg to be displayed");
+        // m=1;
+        // n=1;
     }
 
 public void generateDungeon()
@@ -137,12 +186,12 @@ public void generateDungeon()
 
      
         
-        System.out.println("m:"+m+"n:"+n);
-        if((m==0 && n==2)||(m==1 && n==0) )
-        {
-            wallDisplayMsg();
-            return ;
-        }
+        //  System.out.println("m:"+m+"n:"+n);
+        // if((m==0 && n==2)||(m==1 && n==0) )
+        // {
+        //     wallDisplayMsg();
+        //     return ;
+        // }
        
         
         
@@ -160,6 +209,10 @@ public void generateDungeon()
                     {
                   treasure=1;
                   
+                    }else if((i==0 && j==2)||(i==1 && j==0) || (i==1 &&j==3))
+                    {
+                        wallDisplayMsg();
+                        return ;
                     }
                     
                     
