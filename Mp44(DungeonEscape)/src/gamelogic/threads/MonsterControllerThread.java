@@ -1,24 +1,21 @@
 package gamelogic.threads;
 
 import gamelogic.GameDashBoard;
-import gamelogic.combatBegins.PlayerController;
+import gamelogic.combatBegins.PlayerControllerTreasureFound;
 
 public class MonsterControllerThread extends Thread {
     int damage=0;
     int monsterHealth;
-    private int playerHealth;
+    private int playerHealth=50;
     
     public int getPlayerHealth()
     {
         return playerHealth;
     }
-    public MonsterControllerThread(int playerHealth)
-    {
-        this.playerHealth=playerHealth;
-    }
+
     public void run()
     {
-        PlayerController playerController=new PlayerController(null);
+        PlayerControllerTreasureFound playerController=new PlayerControllerTreasureFound(null);
         monsterHealth=playerController.getMonsterHealth();
         while(playerController.getMonsterHealth()!=0)
         {

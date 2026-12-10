@@ -54,14 +54,19 @@ int monsterHealth=0;
         System.out.println("Defense     : "+defense);
         System.out.println("\n========================================");
         monsterAttack();
+        new AttackRateController().decideAttackRate();
+        
 
 
     }
     public void monsterAttack()
     {
-        int playerHealth=50;
+
        
- new MonsterControllerThread(playerHealth).start();
+ MonsterControllerThread monsterControllerThread=new MonsterControllerThread();
+ monsterControllerThread.start();
+ monsterControllerThread.setDaemon(true);
+
         
     
     }

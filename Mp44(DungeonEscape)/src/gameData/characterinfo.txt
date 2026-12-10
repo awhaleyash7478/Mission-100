@@ -7,4 +7,4 @@ health=50
 level=1
 name=yash
 stamina=80
-weapon=Rusty Sword
+weapon=None

@@ -3,9 +3,11 @@ package gamelogic;
 import java.util.Scanner;
 
 import gamelogic.combatBegins.MonsterController;
+import gamelogic.treasureManagement.TreasureController;
 
 public class Level1 {
     int flag=0;
+ public   static boolean treasureFound=false;
   
        int m=0,n=0;
 
@@ -211,9 +213,13 @@ else
     }
     public void TreasureDisplayMsg()
     {
-        System.out.println("treasure msg to be displayed");
-        // m=1;
-        // n=1;
+        treasureFound=true;
+        new TreasureController(sc).displayTreasure();
+        generateDungeon();
+
+        
+        
+
     }
 
 public void generateDungeon()
@@ -279,7 +285,7 @@ public void generateDungeon()
                 }else if(j==1 && i==1)
                 {
                     System.out.print("|T  ");
-                }else if(j==4 && i==2)
+                }else if((j==4 && i==2) && treasureFound==true)
                 {
                     System.out.print("|E  ");
                 }
