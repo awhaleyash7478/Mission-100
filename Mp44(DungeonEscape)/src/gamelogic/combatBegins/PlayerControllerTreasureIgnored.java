@@ -33,6 +33,7 @@ while (true) {
 System.out.print("Choose your action: ");
 try {
     action=sc.nextInt();
+    sc.nextLine();
 } catch (Exception e) {
     System.out.println("Pls enter the valid choice");
     continue;

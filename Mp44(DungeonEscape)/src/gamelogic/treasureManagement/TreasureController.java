@@ -2,6 +2,8 @@ package gamelogic.treasureManagement;
 
 import java.util.Scanner;
 
+import gamelogic.Level1;
+
 public class TreasureController {
     Scanner sc;
 
@@ -10,6 +12,9 @@ public class TreasureController {
     }
 
     public void displayTreasure() {
+       
+    
+
         System.out.println("================================");
         System.out.println("         TREASURE FOUND!");
         System.out.println("================================");
@@ -42,8 +47,19 @@ public class TreasureController {
         System.out.println("          Something is hidden nearby...");
         System.out.println("================================================");
         System.out.println();
-        System.out.println("Current map");
-        System.out.println();
+       
+        System.out.println("+---+---+---+---+---+");
+System.out.println("|   |   |#  |M  |   |");
+System.out.println("+---+---+---+---+---+");
+System.out.println("|#  |p  |   |#  |   |");
+System.out.println("+---+---+---+---+---+");
+System.out.println("|   |   |M  |   |E  |");
+System.out.println("+---+---+---+---+---+");
+        
+        
+         
+         System.out.println("The Dungeon Map reveals the hidden exit (E)! Find your way out!");
+    
 
     }
 

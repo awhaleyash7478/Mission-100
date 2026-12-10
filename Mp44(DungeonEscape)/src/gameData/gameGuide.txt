@@ -17,16 +17,8 @@ Your ultimate goal is to escape the dungeon alive!
 - B – Move Down
 - L – Move Left
 - R – Move Right
-- E – Interact with objects
-- M – View Dungeon Map
 
-2. PLAYER CONTROLS
-
-- I – Open Inventory
-- C – View Character Status
-- H – Display Help
-
-3. COMBAT CONTROLS
+2. COMBAT CONTROLS
 
 When you encounter an enemy, choose your action:
 

@@ -18,7 +18,7 @@ public class GameDashBoard {
         System.out.println("           DUNGEON ESCAPE");
         System.out.println("========================================");
        
-         System.out.println("1. START ADVENTURE\n2.HOW TO PLAY\n3.Continue Gameplay\n4.Exit");
+         System.out.println("1. START ADVENTURE\n2. HOW TO PLAY\n3. Exit");
         
              System.out.print("\nEnter your choice: ");
          try {
@@ -39,11 +39,11 @@ public class GameDashBoard {
             case 2:
                      new PlayGuide().viewGuide();
                 break;
-
-            case 3:
-                //will work on it
-                break;
                 
+            case 3:
+                return ;
+
+           
          
             default:
                 System.out.println("Pls enter the valid  choice");

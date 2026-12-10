@@ -13,7 +13,7 @@ public class PlayerControllerTreasureFound {
     }
 
    private int monsterHealth=40;
-MonsterControllerThread monsterControllerThread=new MonsterControllerThread(0);
+MonsterControllerThread monsterControllerThread=new MonsterControllerThread();
     private int playerHealth=monsterControllerThread.getPlayerHealth();
 
    public int  getMonsterHealth()

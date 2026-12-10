@@ -6,6 +6,7 @@ import java.util.Properties;
 import java.util.Scanner;
 
 import gamelogic.threads.MonsterControllerThread;
+import gamelogic.threads.WaitingTimerThread;
 
 public class MonsterController {
     Scanner sc;
@@ -53,8 +54,22 @@ int monsterHealth=0;
         System.out.println("Attack      : "+attack);
         System.out.println("Defense     : "+defense);
         System.out.println("\n========================================");
+       WaitingTimerThread waitingTimerThread=new WaitingTimerThread();
+
+
+
+waitingTimerThread.start();
+try 
+{
+
+
+waitingTimerThread.join();
+}catch(Exception e)
+{
+    e.printStackTrace();
+}    
         monsterAttack();
-        new AttackRateController().decideAttackRate();
+      
         
 
 
@@ -64,8 +79,10 @@ int monsterHealth=0;
 
        
  MonsterControllerThread monsterControllerThread=new MonsterControllerThread();
+  monsterControllerThread.setDaemon(true);
  monsterControllerThread.start();
- monsterControllerThread.setDaemon(true);
+   new AttackRateController(sc).decideAttackRate();
+
 
         
     

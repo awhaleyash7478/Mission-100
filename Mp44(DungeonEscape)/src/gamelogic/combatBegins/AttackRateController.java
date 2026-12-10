@@ -6,6 +6,11 @@ import java.util.logging.Level;
 import gamelogic.Level1;
 
 public class AttackRateController {
+    Scanner sc;
+    public AttackRateController(Scanner sc)
+    {
+        this.sc=sc;
+    }
    
     public void decideAttackRate()
     {

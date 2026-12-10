@@ -10,6 +10,7 @@ public class Level1 {
  public   static boolean treasureFound=false;
   
        int m=0,n=0;
+          int treasure=0;
 
     Scanner sc;
    
@@ -56,7 +57,7 @@ manageMoves();
         while (true) {
             
         
-        System.out.print("Your Move: ");
+        System.out.print("\nYour Move: ");
         move=sc.nextLine();
         
      
@@ -89,7 +90,7 @@ if(move.toUpperCase().equals("R"))
     {
         n++;
     }
-       System.out.println("hey the current value of n: "+n);
+      
      if(n>4)
     {
         String star="*";
@@ -100,10 +101,10 @@ if(move.toUpperCase().equals("R"))
         generateDungeon();
         continue;
     }
-    System.out.println("j in r:"+n);
+  
 
     generateDungeon();
-     System.out.println("control to r");
+   
 
 }else if(move.toUpperCase().equals("L") )
 {
@@ -124,10 +125,10 @@ if(move.toUpperCase().equals("R"))
         continue;
     }
     
-    System.out.println("hey the current value of n: "+n);
-     System.out.println("j in l:"+n);
+    // System.out.println("hey the current value of n: "+n);
+    //  System.out.println("j in l:"+n);
      generateDungeon();
-     System.out.println("control to l");
+   
     
 }else if(move.toUpperCase().equals("T"))
 {
@@ -211,20 +212,41 @@ else
               
                
     }
-    public void TreasureDisplayMsg()
+    public void treasureDisplayMsg()
     {
         treasureFound=true;
         new TreasureController(sc).displayTreasure();
-        generateDungeon();
-
+        // generateDungeon();
+     
         
         
 
     }
+    public void displayExitMsg()
+    {
+        System.out.println("╔══════════════════════════════════════╗");
+System.out.println("          ☠ DUNGEON ESCAPED ☠");
+System.out.println("╚══════════════════════════════════════╝");
+System.out.println();
+System.out.println("The Forgotten Dungeon has finally fallen...");
+System.out.println();
+System.out.println("ALEX IS THE FIRST TO ESCAPE ALIVE!");
+System.out.println();
+System.out.println("But something was watching from the shadows...");
+System.out.println();
+System.out.println("Was escaping really the end?");
+System.out.println();
+System.out.println("          THE NIGHT ISN'T OVER...");
+System.out.println();
+System.out.println("╔══════════════════════════════════════╗");
+System.out.println("             END... FOR NOW.");
+System.out.println("╚══════════════════════════════════════╝");
+return ;
+    }
 
 public void generateDungeon()
     {  
-        int treasure=0;
+     
 
      
         
@@ -247,9 +269,9 @@ public void generateDungeon()
                 {
                 if(i==m && j==n)
                 {
-                     if(i==1 && j==1)
+                     if((i==1 && j==1) && treasure==0)
                     {
-                  treasure=1;
+            treasure=1;
                   
                     }else if((i==0 && j==2)||(i==1 && j==0) || (i==1 &&j==3))
                     {
@@ -259,6 +281,14 @@ public void generateDungeon()
                     {
                         monsterDisplayMsg();
                     return ;
+                    }else if(m==2 && n==4 )
+                    {
+                        if(treasureFound==true)
+                        {
+                            displayExitMsg();
+                            return ;
+                        }
+
                     }
                     
                     
@@ -299,7 +329,8 @@ public void generateDungeon()
         }
         if(treasure==1)
         {
-            TreasureDisplayMsg();
+            treasure=2;
+            treasureDisplayMsg();
             return ;
         }
     }

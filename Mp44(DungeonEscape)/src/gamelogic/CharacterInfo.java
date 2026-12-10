@@ -133,10 +133,8 @@ System.out.println("\nT - Top / Move Up");
 System.out.println("B - Bottom / Move Down");
 System.out.println("L - Left");
 System.out.println("R - Right");
-System.out.println("I - Inventory");
-System.out.println("C - Character Status");
-System.out.println("M - Map");
-System.out.println("H - Help");
+
+
     }
 
 
