@@ -61,11 +61,7 @@ System.out.println();
        
         
     }
-    // System.out.println("---------------");
-    // System.out.println("Monster died ");
-    // System.out.println("Player survived");
-    // System.out.println("---------------");
-    
+  
 
     }
     
