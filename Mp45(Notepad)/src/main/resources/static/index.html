@@ -1,0 +1,473 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Notepad</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f5f9;
+            color: #252538;
+            min-height: 100vh;
+        }
+
+        header {
+            background: #292943;
+            color: white;
+            padding: 22px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header h1 {
+            font-size: 26px;
+        }
+
+        header span {
+            color: #b9b9d5;
+            font-size: 14px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .composer {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            margin-bottom: 35px;
+        }
+
+        .composer h2 {
+            margin-bottom: 15px;
+        }
+
+        textarea {
+            width: 100%;
+            min-height: 130px;
+            resize: vertical;
+            padding: 15px;
+            border: 1px solid #d9d9e5;
+            border-radius: 8px;
+            font-size: 16px;
+            font-family: inherit;
+            outline: none;
+        }
+
+        textarea:focus {
+            border-color: #6969d8;
+        }
+
+        button {
+            border: none;
+            padding: 10px 18px;
+            border-radius: 7px;
+            cursor: pointer;
+            font-size: 14px;
+            margin-top: 12px;
+        }
+
+        .save-btn {
+            background: #5555c9;
+            color: white;
+        }
+
+        .cancel-btn {
+            background: #e7e7ef;
+            color: #333;
+            margin-left: 8px;
+        }
+
+        .notes-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 18px;
+        }
+
+        .delete-all-btn {
+            background: #ffe5e5;
+            color: #d12c2c;
+            margin-top: 0;
+        }
+
+        #notesContainer {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .note-card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 5px solid #6969d8;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            min-height: 180px;
+        }
+
+        .note-card p {
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+            line-height: 1.6;
+        }
+
+        .note-id {
+            color: #888;
+            font-size: 12px;
+            margin-bottom: 10px;
+        }
+
+        .actions {
+            display: flex;
+            gap: 8px;
+            margin-top: 15px;
+        }
+
+        .actions button {
+            margin-top: 0;
+        }
+
+        .edit-btn {
+            background: #e8e8ff;
+            color: #4444ad;
+        }
+
+        .delete-btn {
+            background: #ffe5e5;
+            color: #d12c2c;
+        }
+
+        #message {
+            margin-top: 12px;
+            font-size: 14px;
+        }
+
+        .empty {
+            color: #888;
+            text-align: center;
+            grid-column: 1 / -1;
+            padding: 35px;
+        }
+
+        @media(max-width: 600px) {
+            header {
+                padding: 20px;
+            }
+
+            .container {
+                margin-top: 25px;
+            }
+
+            .notes-header {
+                align-items: flex-start;
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>📝 My Notepad</h1>
+    <span>Your thoughts, your space.</span>
+</header>
+
+<div class="container">
+
+    <div class="composer">
+        <h2 id="formTitle">Create a New Note</h2>
+
+        <textarea
+                id="noteInput"
+                placeholder="Write your thoughts here..."
+        ></textarea>
+
+        <div>
+            <button class="save-btn" id="saveBtn" onclick="saveNote()">
+                Save Note
+            </button>
+
+            <button
+                    class="cancel-btn"
+                    id="cancelBtn"
+                    onclick="cancelEdit()"
+                    hidden
+            >
+                Cancel
+            </button>
+        </div>
+
+        <p id="message"></p>
+    </div>
+
+    <div class="notes-header">
+        <h2>My Notes</h2>
+
+        <button class="delete-all-btn" onclick="deleteAllNotes()">
+            Delete All
+        </button>
+    </div>
+
+    <div id="notesContainer">
+        <p class="empty">Loading notes...</p>
+    </div>
+
+</div>
+
+<script>
+
+    const API_URL = "/notes";
+
+    let editingId = null;
+
+    // Fetch and display all notes
+    async function loadNotes() {
+
+        const container = document.getElementById("notesContainer");
+
+        try {
+            const response = await fetch(API_URL);
+
+            if (!response.ok) {
+                throw new Error("Unable to load notes");
+            }
+
+            const notes = await response.json();
+
+            container.replaceChildren();
+
+            if (notes.length === 0) {
+                container.innerHTML =
+                    '<p class="empty">No notes yet. Create your first note!</p>';
+                return;
+            }
+
+            notes.forEach(note => {
+
+                const card = document.createElement("div");
+                card.className = "note-card";
+
+                const content = document.createElement("div");
+
+                const id = document.createElement("div");
+                id.className = "note-id";
+                id.textContent = "Note #" + note.noteId;
+
+                const paragraph = document.createElement("p");
+                paragraph.textContent = note.noteData;
+
+                content.append(id, paragraph);
+
+                const actions = document.createElement("div");
+                actions.className = "actions";
+
+                const editButton = document.createElement("button");
+                editButton.className = "edit-btn";
+                editButton.textContent = "Edit";
+                editButton.onclick = () => editNote(note.noteId, note.noteData);
+
+                const deleteButton = document.createElement("button");
+                deleteButton.className = "delete-btn";
+                deleteButton.textContent = "Delete";
+                deleteButton.onclick = () => deleteNote(note.noteId);
+
+                actions.append(editButton, deleteButton);
+                card.append(content, actions);
+
+                container.appendChild(card);
+
+            });
+
+        } catch (error) {
+            container.innerHTML =
+                '<p class="empty">Could not connect to the server.</p>';
+            console.error(error);
+        }
+    }
+
+
+    // Create or update a note
+    async function saveNote() {
+
+        const noteData = document.getElementById("noteInput").value.trim();
+        const message = document.getElementById("message");
+
+        if (!noteData) {
+            message.textContent = "Please write something first!";
+            return;
+        }
+
+        try {
+
+            let response;
+
+            if (editingId === null) {
+
+                // Create note
+                response = await fetch(API_URL, {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        noteData: noteData
+                    })
+                });
+
+            } else {
+
+                // Update note using your current backend endpoint
+                response = await fetch(
+                    API_URL + "/" + editingId + "/" + encodeURIComponent(noteData),
+                    {
+                        method: "PUT"
+                    }
+                );
+
+            }
+
+            if (!response.ok) {
+                throw new Error("Operation failed");
+            }
+
+            message.textContent =
+                editingId === null
+                    ? "Note created successfully!"
+                    : "Note updated successfully!";
+
+            document.getElementById("noteInput").value = "";
+
+            editingId = null;
+            resetForm();
+
+            loadNotes();
+
+        } catch (error) {
+            message.textContent = "Something went wrong!";
+            console.error(error);
+        }
+    }
+
+
+    // Prepare note for editing
+    function editNote(id, content) {
+
+        editingId = id;
+
+        document.getElementById("noteInput").value = content;
+
+        document.getElementById("formTitle").textContent = "Edit Note";
+
+        document.getElementById("saveBtn").textContent = "Update Note";
+
+        document.getElementById("cancelBtn").hidden = false;
+
+        window.scrollTo({
+            top: 0,
+            behavior: "smooth"
+        });
+    }
+
+
+    // Cancel editing
+    function cancelEdit() {
+
+        editingId = null;
+
+        document.getElementById("noteInput").value = "";
+
+        resetForm();
+    }
+
+
+    // Reset form
+    function resetForm() {
+
+        document.getElementById("formTitle").textContent =
+            "Create a New Note";
+
+        document.getElementById("saveBtn").textContent = "Save Note";
+
+        document.getElementById("cancelBtn").hidden = true;
+    }
+
+
+    // Delete one note
+    async function deleteNote(id) {
+
+        if (!confirm("Are you sure you want to delete this note?")) {
+            return;
+        }
+
+        try {
+
+            const response = await fetch(API_URL + "/" + id, {
+                method: "DELETE"
+            });
+
+            if (!response.ok) {
+                throw new Error("Delete failed");
+            }
+
+            loadNotes();
+
+        } catch (error) {
+            alert("Could not delete note.");
+            console.error(error);
+        }
+    }
+
+
+    // Delete all notes
+    async function deleteAllNotes() {
+
+        if (!confirm("Are you sure you want to delete ALL notes?")) {
+            return;
+        }
+
+        try {
+
+            const response = await fetch("/id", {
+                method: "DELETE"
+            });
+
+            if (!response.ok) {
+                throw new Error("Delete all failed");
+            }
+
+            cancelEdit();
+            loadNotes();
+
+        } catch (error) {
+            alert("Could not delete notes.");
+            console.error(error);
+        }
+    }
+
+
+    // Load notes when page opens
+    loadNotes();
+
+</script>
+
+</body>
+</html>

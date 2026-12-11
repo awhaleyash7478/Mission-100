@@ -1,0 +1,10 @@
+# IntelliJ settings
+.idea/
+*.iml
+
+# Compiled Java files
+out/
+*.class
+
+# VS Code settings (optional)
+.vscode/
