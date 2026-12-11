@@ -107,6 +107,7 @@ public class CharacterInfo {
             sc.nextLine();
            } catch (Exception e) {
             System.out.println("Pls enter the valid choice");
+            sc.nextLine();
             continue;
            }
            if(ch==1)

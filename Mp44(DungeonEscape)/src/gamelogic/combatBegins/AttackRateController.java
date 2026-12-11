@@ -4,23 +4,25 @@ import java.util.Scanner;
 import java.util.logging.Level;
 
 import gamelogic.Level1;
+import gamelogic.threads.MonsterControllerThread;
 
 public class AttackRateController {
     Scanner sc;
-    public AttackRateController(Scanner sc)
+     MonsterControllerThread monsterController;
+    public AttackRateController(MonsterControllerThread monsterControllerThread)
     {
-        this.sc=sc;
+        this.monsterController=monsterControllerThread;
+      
     }
+ 
    
     public void decideAttackRate()
     {
+       
         if(Level1.treasureFound==true)
         {
-            new PlayerControllerTreasureFound(sc);
+            new PlayerControllerTreasureFound(monsterController).playerAttack();
 
-        }else 
-        {
-            new PlayerControllerTreasureIgnored(sc);
         }
 
     }

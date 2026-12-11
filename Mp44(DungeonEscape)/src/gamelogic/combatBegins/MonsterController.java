@@ -13,6 +13,7 @@ public class MonsterController {
     public MonsterController(Scanner sc)
     {
         this.sc=sc;
+        
     }
     // MonsterControllerThread monsterControllerThread=new MonsterControllerThread();
    
@@ -68,6 +69,7 @@ waitingTimerThread.join();
 {
     e.printStackTrace();
 }    
+
         monsterAttack();
       
         
@@ -76,12 +78,14 @@ waitingTimerThread.join();
     }
     public void monsterAttack()
     {
-
-       
- MonsterControllerThread monsterControllerThread=new MonsterControllerThread();
+         MonsterControllerThread monsterControllerThread=new MonsterControllerThread();
   monsterControllerThread.setDaemon(true);
  monsterControllerThread.start();
-   new AttackRateController(sc).decideAttackRate();
+    
+       new AttackRateController(monsterControllerThread).decideAttackRate();
+       
+
+
 
 
         

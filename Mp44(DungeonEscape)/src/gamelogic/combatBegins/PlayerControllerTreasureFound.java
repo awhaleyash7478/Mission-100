@@ -3,18 +3,44 @@ package gamelogic.combatBegins;
 import java.util.Random;
 import java.util.Scanner;
 
+import gamelogic.GameDashBoard;
 import gamelogic.threads.MonsterControllerThread;
 
 public class PlayerControllerTreasureFound {
     Scanner sc;
-    public PlayerControllerTreasureFound(Scanner sc)
-    {
-        this.sc=sc;
-    }
+    MonsterControllerThread monsterControllerThread;
 
+    public PlayerControllerTreasureFound(MonsterControllerThread monsterControllerThread)
+    {
+        this.monsterControllerThread=monsterControllerThread;
+          playerHealth=monsterControllerThread.getPlayerHealth();
+            
+    sc=new Scanner(System.in);
+   
+  
+    
+    }
+   // MonsterControllerThread monsterThread=new MonsterControllerThread(this);
+    private int playerHealth;
+ 
+// public PlayerControllerTreasureFound(
+//         Scanner sc,
+//         MonsterControllerThread thread) {
+           
+
+
+//     this.sc = sc;
+//     this.monsterControllerThread = thread;
+//     System.out.println("thread is : "+monsterControllerThread);
+//     System.out.println("===================dw hrfq8 g85r ");
+//     playerHealth=monsterControllerThread.getPlayerHealth();
+//     System.out.println("hey the player health in cons: "+playerHealth);
+//     this.playerAttack();
+// }
+  
    private int monsterHealth=40;
-MonsterControllerThread monsterControllerThread=new MonsterControllerThread();
-    private int playerHealth=monsterControllerThread.getPlayerHealth();
+
+    
 
    public int  getMonsterHealth()
    {
@@ -22,7 +48,14 @@ MonsterControllerThread monsterControllerThread=new MonsterControllerThread();
    }
     public void playerAttack()
     {
+       
+      
+         System.out.println("hey the player health in fun: "+playerHealth);
+        
+        
         int action=0;
+        while (true) {
+    
         System.out.println("       YOU VS CAVE GOBLIN");
 System.out.println();
 System.out.println("Player: "+playerHealth+" "+"Goblin: "+monsterHealth);
@@ -34,19 +67,31 @@ System.out.println("3. Defend");
 System.out.println("4. Use Health Potion");
 System.out.println("5. Escape");
 System.out.println("--------------------------------");
-while (true) {
-    
 
+
+if(monsterHealth<0)
+{
+   System.out.println("---------------");
+    System.out.println("Monster died ");
+    System.out.println("Player survived");
+    System.out.println("---------------");
+    monsterControllerThread.interrupt();
+    new GameDashBoard(sc).gameDashboard();
+    return ;
+}
 System.out.print("Choose your action: ");
+
 try {
     action=sc.nextInt();
 } catch (Exception e) {
     System.out.println("Pls enter the valid choice");
+    sc.nextLine();
     continue;
 }
 if(action==1)
 {
     normalAttack();
+
 
 }else if(action==2)
 {
@@ -75,7 +120,10 @@ else
         
     }
     public void useHealthPotion()
-    {System.out.println("Alex quickly pulls out a Health Potion and drinks it to restore his health!");
+    {
+         playerHealth=monsterControllerThread.getPlayerHealth();
+
+        System.out.println("Alex quickly pulls out a Health Potion and drinks it to restore his health!");
 System.out.println("Health Restored +10");
 System.out.println("Player");
 System.out.println("Health  : "+playerHealth);
@@ -85,6 +133,8 @@ System.out.println("Health  : "+playerHealth);
     }
     public  void normalAttack()
     {
+          playerHealth=monsterControllerThread.getPlayerHealth();
+      
       System.out.println("\nPlayer swings his rusty sword at the Cave Goblin!");
         monsterHealth=monsterHealth-13;
         System.out.println("\n================================");
@@ -113,6 +163,7 @@ System.out.println("================================");
     }
     public void heavyAttack()
     {
+         playerHealth=monsterControllerThread.getPlayerHealth();
         System.out.println("\nPlayer grips the Rusty Sword with both hands and delivers a powerful strike!");
                 monsterHealth=monsterHealth-25;
         System.out.println("\n================================");
@@ -142,6 +193,7 @@ System.out.println("================================");
     }
     public void defense()
     {
+         playerHealth=monsterControllerThread.getPlayerHealth();
         playerHealth=playerHealth-5;
         System.out.println("\nAlex raises his Rusty Sword and takes a defensive stance!");
         System.out.println("\n================================");
@@ -177,6 +229,7 @@ System.out.println("================================");
     }
     public void escape()
     {
+        playerHealth=monsterControllerThread.getPlayerHealth();
         System.out.println("\nAlex turns around and tries to escape from the Cave Goblin!");
         Random random=new Random();
         int escape=random.nextInt(10, 100);

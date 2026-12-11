@@ -59,50 +59,10 @@ System.out.println("+---+---+---+---+---+");
         
          
          System.out.println("The Dungeon Map reveals the hidden exit (E)! Find your way out!");
-    
+        
 
     }
 
-    public void manageTreasure() {
-        int action = 0;
-        while (true) {
-            System.out.println("\n========================================");
-            System.out.println("           MYSTERIOUS CHEST");
-            System.out.println("========================================\n");
-
-            System.out.println("  1. Open the chest");
-
-            System.out.println("  2. Leave it alone");
-
-            System.out.println("\n----------------------------------------");
-            System.out.print("Choose your action: ");
-
-            try {
-                action = sc.nextInt();
-            } catch (Exception e) {
-                System.out.println("Pls choose the valid action");
-
-            }
-            if (action == 1) {
-                displayTreasure();
-            } else if (action == 2) {
-                leaveTreasure();
-            }
-        }
-    }
-
-    public void leaveTreasure() {
-        System.out.println("\n========================================");
-System.out.println("             TREASURE CHEST");
-System.out.println("========================================\n");
-
-System.out.println("       Alex leaves the chest untouched.");
-System.out.println();
-System.out.println("       No items collected.");
-System.out.println("       No traps triggered.");
-
-System.out.println("\n========================================");
-
-    }
+   
 
 }

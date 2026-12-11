@@ -11,14 +11,15 @@ public class Level1 {
   
        int m=0,n=0;
           int treasure=0;
-
+ MonsterController monsterController;
     Scanner sc;
    
     public Level1(Scanner sc)
     {
         this.sc=sc;
+      monsterController  =new MonsterController(sc);
     }
-      MonsterController monsterController=new MonsterController(sc);
+     
     public void level1Intro()
     {
         System.out.println("You wake up inside an ancient underground dungeon\n You hear water dripping somewhere nearby.\nThere is a stone passage ahead.");
