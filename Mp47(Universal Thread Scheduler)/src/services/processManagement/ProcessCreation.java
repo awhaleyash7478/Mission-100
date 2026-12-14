@@ -2,6 +2,7 @@ package services.processManagement;
 
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.Random;
 import java.util.Scanner;
 
 import services.Dashboard;
@@ -15,12 +16,52 @@ public class ProcessCreation  {
 }
 
 
+
 int pid=0;
 ArrayList<Process>processDetails=new ArrayList<>();
+public void viewAllProcesses()
+{
+    processTable(false);
+}
+public void randomCreation()
+{
+    int count=0;
+    while(true)
+    {
+    
+    System.out.print("Enter the number of processes: ");
+    try {
+        count=sc.nextInt();
+     sc.nextLine();
+    } catch (Exception e) {
+        System.out.println("Invalid number");
+        sc.nextLine();
+        continue;
+    } 
+    break;
+}
+ for(int i=1;i<=count;i++)
+ {
+    Process process=new Process();
+    process.processName="Process"+i;
+
+    Random arrivalTime=new Random();
+    process.arrivalTime=arrivalTime.nextInt(0,10 );
+    Random burstTime=new Random();
+    process.burstTime=burstTime.nextInt(1, 15);
+    Random priority=new Random();
+    process.priority=priority.nextInt(1, 5);
+    pid++;
+    process.pid=pid;
+    processDetails.add(process);
+ }
+    processTable(false);
+}
 public void manualCreation()
 {
    
     Process process=new Process();
+    
 
    
    
@@ -72,15 +113,16 @@ pid++;
 process.pid=pid;
 
 processDetails.add(process);
-processTable();
+processTable(false);
 
 
 
 
 }
 
-public void processTable()
+public ArrayList<Process> processTable(boolean value)
 {
+    System.out.println("value: "+value);
     int arrivalTime;
     String processName;
     int burstTime;
@@ -106,7 +148,7 @@ System.out.println("+-------+------------+------------+------------+------------
 System.out.println("+-------+------------+------------+------------+------------+");
 
 int choice=0;
-while(true)
+while(value==false)
 {
 System.out.println("1.Add new Process      2.Main menu");
 try {
@@ -122,14 +164,17 @@ if(choice==1)
 manualCreation();
 }else if(choice==2)
 {
-       return ;
+       return null;
 }else 
 {
     System.out.println("Invalid choice");
     sc.nextLine();
     continue;
 }
-}    
+break;
+
+}
+return processDetails;    
 
 
     

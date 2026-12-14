@@ -3,6 +3,7 @@ package services;
 import java.util.Scanner;
 
 import services.processManagement.ProcessCreation;
+import services.processManagement.ProcessUpdation;
 
 public class Dashboard {
     Scanner sc;
@@ -75,9 +76,19 @@ public class Dashboard {
   processCreation.manualCreation();
                 
                 break;
+            case 2:
+                processCreation.randomCreation();
+                break;
+            case 3:
+                processCreation.viewAllProcesses();
+                break;
+            case 4:
+                new ProcessUpdation(processCreation,sc).updateProcess();
+                break;
         
             default:
-                break;
+                System.out.println("Invalid choice");
+                return ;
         }
 
     }
