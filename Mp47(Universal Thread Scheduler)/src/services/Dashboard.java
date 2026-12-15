@@ -2,8 +2,10 @@ package services;
 
 import java.util.Scanner;
 
+import services.processManagement.DeleteProcess;
 import services.processManagement.ProcessCreation;
 import services.processManagement.ProcessUpdation;
+import services.schedulingAlgo.AlgorithmSelection;
 
 public class Dashboard {
     Scanner sc;
@@ -85,6 +87,15 @@ public class Dashboard {
             case 4:
                 new ProcessUpdation(processCreation,sc).updateProcess();
                 break;
+            case 5:
+                new DeleteProcess(sc,processCreation).deleteProceeById();
+                break;
+            case 6:
+                new DeleteProcess(sc, processCreation).deleteAllProcess();
+                System.out.println(" All Processes Deleted Successfully");
+                break;
+            case 7:
+                new AlgorithmSelection(sc,processCreation).selectAlgo();
         
             default:
                 System.out.println("Invalid choice");

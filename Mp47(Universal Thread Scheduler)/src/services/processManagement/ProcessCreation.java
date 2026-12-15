@@ -122,7 +122,7 @@ processTable(false);
 
 public ArrayList<Process> processTable(boolean value)
 {
-    System.out.println("value: "+value);
+    // System.out.println("value: "+value);
     int arrivalTime;
     String processName;
     int burstTime;

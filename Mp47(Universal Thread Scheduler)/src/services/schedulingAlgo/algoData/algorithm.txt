@@ -1,0 +1,9 @@
+FCFS=Processes execute in arrival order.\n- Non-preemptive scheduling.\n- May cause long waiting times.
+
+SJF=Process with the shortest burst time executes first.\n- Non-preemptive scheduling.\n- May cause starvation.
+
+SRTF=Process with the shortest remaining time executes first.\n- Preemptive scheduling.\n- May cause starvation.
+
+PRIORITY=CPU is allocated to the highest-priority process.\n- Can be preemptive or non-preemptive.
+
+RR=Each process gets a fixed time quantum.\n- Processes execute in circular order.\n- Provides fair CPU allocation.
