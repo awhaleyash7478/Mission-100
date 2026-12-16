@@ -37,7 +37,7 @@ try {
 switch(choice)
 {
     case 1:
-        new FCFS(sc,processCreation).displayDetails();
+        new FCFS(sc,processCreation).algoDetails();
         break;
     default:
         System.out.println("Invalid choice");
