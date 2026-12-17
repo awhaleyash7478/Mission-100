@@ -96,6 +96,7 @@ public class Dashboard {
                 break;
             case 7:
                 new AlgorithmSelection(sc,processCreation).selectAlgo();
+                break;
         
             default:
                 System.out.println("Invalid choice");

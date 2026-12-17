@@ -24,7 +24,8 @@ public class FCFS implements Algorithms {
     }
     ArrayList<Process> processDetails=new ArrayList<>();
     
-    ArrayList<Integer>burstTimeHashSet=new ArrayList<>();
+    ArrayList<Integer>burstTimeAl=new ArrayList<>();
+   
 @Override
     public void algoDetails()
     {
@@ -132,7 +133,7 @@ for(Process process:processDetails)
         tat.add(turnAroundTime);
 wt.add(waitingTime);
         
-        burstTimeHashSet.add(newBurstTime);
+        burstTimeAl.add(newBurstTime);
         processNo.add(process.pid);
 
     }
@@ -143,7 +144,9 @@ wt.add(waitingTime);
         
     }
     avgWaitingTime=totalWt/wt.size();
-    ganttChart();
+    // ganttChart();
+     CommonFunctionalities commonFunctionalities=new CommonFunctionalities(processDetails,tat,wt,processNo,burstTimeAl,arrivalTime,avgWaitingTime);
+    commonFunctionalities.ganttChart();
 
     
     
@@ -151,80 +154,80 @@ wt.add(waitingTime);
  
 
 }
-@Override
-public void ganttChart() {
+// @Override
+// public void ganttChart() {
     
     
-    System.out.println("\n       GANTT CHART");
-System.out.println("-----------------------------");
-for(int i=0;i<processDetails.size();i++)
-{
-    System.out.print("| ");
-    System.out.print("P"+processNo.get(i)+" ");
+//     System.out.println("\n       GANTT CHART");
+// System.out.println("-----------------------------");
+// for(int i=0;i<processDetails.size();i++)
+// {
+//     System.out.print("| ");
+//     System.out.print("P"+processNo.get(i)+" ");
 
-}
-System.out.print("| ");
-System.out.println("\n-----------------------------");
-System.out.print(arrivalTime+"   ");
+// }
+// System.out.print("| ");
+// System.out.println("\n-----------------------------");
+// System.out.print(arrivalTime+"   ");
   
-for(int burstTime:burstTimeHashSet)
-{
+// for(int burstTime:burstTimeAl)
+// {
 
-    System.out.print(burstTime+"   ");
+//     System.out.print(burstTime+"   ");
     
 
-}
-System.out.println();
-finalTable();
+// }
+// System.out.println();
+// finalTable();
 
    
-}
-@Override
-public void finalTable()
-{
-    int completionTime,turnAroundTime,waitingTime;
-    //burstTimeHashSet.remove(0);
+// }
+// @Override
+// public void finalTable()
+// {
+//     int completionTime,turnAroundTime,waitingTime;
+//     //burstTimeAl.remove(0);
 
-    System.out.printf("%-8s %-12s %-8s %-8s %-8s %-8s %-8s%n",
-        "PID", "Name", "AT", "BT", "CT", "TAT", "WT");
+//     System.out.printf("%-8s %-12s %-8s %-8s %-8s %-8s %-8s%n",
+//         "PID", "Name", "AT", "BT", "CT", "TAT", "WT");
 
-System.out.println("----------------------------------------------------------------");
+// System.out.println("----------------------------------------------------------------");
 
-    // for(int i=0;i<=processDetails.size();i++)
-    // {
-    //     completionTime=burstTimeHashSet.get(i);
+//     // for(int i=0;i<=processDetails.size();i++)
+//     // {
+//     //     completionTime=burstTimeAl.get(i);
  
-    //     turnAroundTime=tat.get(i);
-    //     waitingTime=wt.get(i);
+//     //     turnAroundTime=tat.get(i);
+//     //     waitingTime=wt.get(i);
      
-          int i=0;
-                 for (Process p : processDetails) {
+//           int i=0;
+//                  for (Process p : processDetails) {
                      
                     
-                     completionTime=burstTimeHashSet.get(i);
+//                      completionTime=burstTimeAl.get(i);
                      
-                    turnAroundTime=tat.get(i);
-                       waitingTime=wt.get(i);
-                       i++;
+//                     turnAroundTime=tat.get(i);
+//                        waitingTime=wt.get(i);
+//                        i++;
                     
 
-                    String pid="P"+p.pid;
+//                     String pid="P"+p.pid;
                     
-    System.out.printf("%-8s %-12s %-8d %-8d %-8d %-8d %-8d%n",
-            pid,
-            p.processName,
-            p.arrivalTime,
-            p.burstTime,
-            completionTime,
-            turnAroundTime,
-            waitingTime);
+//     System.out.printf("%-8s %-12s %-8d %-8d %-8d %-8d %-8d%n",
+//             pid,
+//             p.processName,
+//             p.arrivalTime,
+//             p.burstTime,
+//             completionTime,
+//             turnAroundTime,
+//             waitingTime);
         
-        }
+//         }
 
-        System.out.println("\nAverage waiting time: "+avgWaitingTime);
-        // }
+//         System.out.println("\nAverage waiting time: "+avgWaitingTime);
+//         // }
        
-}
+// }
     }
   
 

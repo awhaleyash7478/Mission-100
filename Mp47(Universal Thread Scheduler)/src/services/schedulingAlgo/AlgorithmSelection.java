@@ -39,6 +39,8 @@ switch(choice)
     case 1:
         new FCFS(sc,processCreation).algoDetails();
         break;
+    case 2:
+        new SJF(sc, processCreation).algoDetails();
     default:
         System.out.println("Invalid choice");
         continue;
