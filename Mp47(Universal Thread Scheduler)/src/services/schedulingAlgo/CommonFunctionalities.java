@@ -11,6 +11,7 @@ public class CommonFunctionalities {
     Double avgWaitingTime;
     int arrivalTime;
     ArrayList<Integer>processNo=new ArrayList<>();
+    int flag;
 
     public CommonFunctionalities(ArrayList<Process> processDetails,ArrayList <Integer> tat,ArrayList<Integer>wt,ArrayList<Integer>processNo,ArrayList<Integer>burstTimeAl,int arrivalTime,Double avgWaitingTime)
     {
@@ -22,6 +23,7 @@ public class CommonFunctionalities {
         // this.arrivalTime=arrivalTime;
         this.burstTimeAl=burstTimeAl;
         this.avgWaitingTime=avgWaitingTime;
+        this.flag=flag;
         
 
     }
@@ -42,8 +44,16 @@ public class CommonFunctionalities {
 
         // turnAroundTime=tat.get(i);
         // waitingTime=wt.get(i);
-
+//  ArrayList<Process>decideArrayList=new ArrayList<>();
         int i = 0;
+//         if(flag==1)
+//         {
+//        decideArrayList=processDetails;
+        
+//         }else if(flag==2)
+//         {
+// decideArrayList=sjfSequence;
+//         }
         for (Process p : processDetails) {
 
             completionTime = burstTimeAl.get(i);

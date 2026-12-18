@@ -123,6 +123,7 @@ processCreation.processTable(true);
 System.out.println("sorted list : \n\n");
 int firstArrivalTime=0;
  int minArrivalTime=0;
+ ArrayList<Process> sjfSequence=new ArrayList<>();
 ArrayList<Process>processDetails2=new ArrayList<>();
  for(Process process:processDetails)
 
@@ -138,6 +139,8 @@ ArrayList<Process>processDetails2=new ArrayList<>();
             turnAroundTime=newBurstTime-process.arrivalTime;
                  System.out.println("hey the process executed is: "+process.pid);  
                  processNo.add(process.pid);
+                 sjfSequence.add(process);
+
 
             
         }else 
@@ -187,6 +190,7 @@ ArrayList<Process>processDetails2=new ArrayList<>();
 
                     //process=p3;
                     processNo.add(p3.pid);
+                    sjfSequence.add(p3);
                     
                 }else 
                 {
@@ -201,6 +205,7 @@ ArrayList<Process>processDetails2=new ArrayList<>();
                     turnAroundTime=newBurstTime-process.arrivalTime;
                          System.out.println("hey the process executed is: "+process.pid); 
                          processNo.add(process.pid); 
+                         sjfSequence.add(process);
 
 
                 }
@@ -225,7 +230,7 @@ wt.add(waitingTime);
     }
     avgWaitingTime=totalWt/wt.size();
     // ganttChart();
-     CommonFunctionalities commonFunctionalities=new CommonFunctionalities(processDetails,tat,wt,processNo,burstTimeAl,firstArrivalTime,avgWaitingTime);
+     CommonFunctionalities commonFunctionalities=new CommonFunctionalities(sjfSequence,tat,wt,processNo,burstTimeAl,firstArrivalTime,avgWaitingTime);
     commonFunctionalities.ganttChart();
 
 
