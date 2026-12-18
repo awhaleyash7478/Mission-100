@@ -135,6 +135,10 @@ ArrayList<Process>processDetails2=new ArrayList<>();
             i++;
             removeProcess.add(process);
             firstArrivalTime=arrivalTime;
+            turnAroundTime=newBurstTime-process.arrivalTime;
+                 System.out.println("hey the process executed is: "+process.pid);  
+                 processNo.add(process.pid);
+
             
         }else 
         {
@@ -149,6 +153,9 @@ ArrayList<Process>processDetails2=new ArrayList<>();
 
                         }
 
+                    }else 
+                    {
+                        System.out.println("remove: "+process2.pid);
                     }
                     
                 }
@@ -163,10 +170,23 @@ ArrayList<Process>processDetails2=new ArrayList<>();
                                         Process p3=processDetails2.get(0);
                     arrivalTime=p3.arrivalTime;
                     burstTime=p3.burstTime;
+                    System.out.println("newBursttime: "+newBurstTime);
+                    System.out.println("process: "+p3.pid+" and burst time: "+burstTime);
                     newBurstTime=newBurstTime+burstTime;
+                    System.out.println("after new burst time: "+newBurstTime);
+                    System.out.println("remove size: "+removeProcess.size());
                      removeProcess.add(p3);
-                    processDetails2.remove(processDetails2);
-                    // process=p3;
+                       System.out.println("remove size after: "+removeProcess.size());
+                     System.out.println("before processdetails: "+processDetails2.size());
+                    // processDetails2.remove(processDetails2);
+                    // processDetails2.removeAll(processDetails2);
+                    processDetails2.clear();
+                     System.out.println("after processdetails: "+processDetails2.size());
+                    turnAroundTime=newBurstTime-p3.arrivalTime;
+                         System.out.println("hey the process executed is: "+process.pid);  
+
+                    //process=p3;
+                    processNo.add(p3.pid);
                     
                 }else 
                 {
@@ -178,20 +198,23 @@ ArrayList<Process>processDetails2=new ArrayList<>();
                     burstTime=process.burstTime;
                     newBurstTime =arrivalTime+burstTime;
                     removeProcess.add(process);
+                    turnAroundTime=newBurstTime-process.arrivalTime;
+                         System.out.println("hey the process executed is: "+process.pid); 
+                         processNo.add(process.pid); 
+
 
                 }
             
         }
           
      
-       
-        turnAroundTime=newBurstTime-process.arrivalTime;
+        // turnAroundTime=newBurstTime-process.arrivalTime;
    waitingTime=turnAroundTime-burstTime;
         tat.add(turnAroundTime);
 wt.add(waitingTime);
         
         burstTimeAl.add(newBurstTime);
-        processNo.add(process.pid);
+        // processNo.add(process.pid);
 
     }
     Double totalWt=0.0;
