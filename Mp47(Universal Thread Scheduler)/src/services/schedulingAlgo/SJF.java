@@ -8,7 +8,7 @@ import java.util.Iterator;
 import java.util.Properties;
 import java.util.Scanner;
 
-import javafx.scene.layout.Priority;
+// import javafx.scene.layout.Priority;
 import services.processManagement.Process;
 
 import services.processManagement.ProcessCreation;
