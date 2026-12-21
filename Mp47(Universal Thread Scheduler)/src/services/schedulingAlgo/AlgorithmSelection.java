@@ -41,9 +41,13 @@ switch(choice)
         break;
     case 2:
         new SJF(sc, processCreation).algoDetails();
-    default:
+    case 3:
+        new SRTN(sc, processCreation).algoDetails();
+        break;   
+default:
         System.out.println("Invalid choice");
         continue;
+
 }
     }
     }

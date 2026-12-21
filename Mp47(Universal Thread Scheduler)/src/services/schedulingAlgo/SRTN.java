@@ -95,6 +95,7 @@ FileReader fileReader = new FileReader("C:\\Users\\Yash\\Desktop\\Mission 100\\M
      ArrayList<Integer>tat=new ArrayList<>();
 ArrayList<Integer>wt=new ArrayList<>();
 ArrayList<Integer>processNo=new ArrayList<>();
+ArrayList<Process> remainingProcess=new ArrayList<>();
 
    Double avgWaitingTime=0.0;
    int firstArrivalTime=0;
@@ -114,16 +115,30 @@ Process process3;
     Integer.compare(p1.arrivalTime, p2.arrivalTime)
 
 );
-Iterator <Process> iterator=processDetails.iterator();
 
+int j=0;
+int completedProcessIndicator=0;
+System.out.println("cpi: "+completedProcessIndicator+" ps: "+processDetails.size());
+
+ArrayList<Process> completedProcess=new ArrayList<>();
+while(completedProcessIndicator!=processDetails.size())
+{
+    System.out.println("cpi: "+completedProcessIndicator);
+    System.out.println("process details: "+processDetails);
+    System.out.println("completed process size: "+completedProcess.size()+"and processdetails: "+processDetails.size());
+    processDetails.removeAll(completedProcess);
+    Iterator <Process> iterator=processDetails.iterator();
+    // System.out.println("enterd in loop");
 while(iterator.hasNext())
 
     {
+        // System.out.println("entered here");
+
       Process process=iterator.next();
         if(i==0)
         {
             
-           // arrivalTime=process.arrivalTime;
+            arrivalTime=process.arrivalTime;
             int firstProcessArrivalTime=process.arrivalTime;
             burstTime=process.burstTime;
 
@@ -136,8 +151,15 @@ while(iterator.hasNext())
                 }
             }
             remainingTime=burstTime-timeUnit;
+             if(remainingTime==0)
+            {
+                completedProcessIndicator++;
+                completedProcess.add(process);
+  System.out.println("hey this process completed at ct: "+arrivalTime+"id: "+process.pid+" and cl size: "+completedProcess);
+            }
             process.burstTime=remainingTime;
             i++;
+            remainingProcess.add(process);
 
             // removeProcess.add(process);
          
@@ -146,46 +168,86 @@ while(iterator.hasNext())
                 //  System.out.println("hey the process executed is: "+process.pid);  
                  processNo.add(process.pid);
                  srtnSequence.add(process);
-                  processDetails.remove(process);
+                 
                   arrivalTime++;
-
+             
 
             
         }else 
         {
+            
+
             if(process.arrivalTime<=arrivalTime)
             {
                 burstTime=process.burstTime;
                   for(Process process1:processDetails)
             {
-                if(burstTime>process1.burstTime && process1.arrivalTime<=arrivalTime)
+                if(burstTime>process1.burstTime && process1.arrivalTime<=arrivalTime && !completedProcess.contains(process1))
                 {
                     burstTime=process1.burstTime;
                     process=process1;
                 }
             }
             remainingTime=burstTime-timeUnit;
+            if(remainingTime==0)
+            {
+                completedProcessIndicator++;
+                completedProcess.add(process);
+  System.out.println("hey this process completed at ct: "+arrivalTime+"id: "+process.pid+" and cl size: "+completedProcess);
+            }
             process.burstTime=remainingTime;
             // i++;
             turnAroundTime=remainingTime-process.arrivalTime;
                 //  System.out.println("hey the process executed is: "+process.pid);  
                  processNo.add(process.pid);
                  srtnSequence.add(process);
-                  processDetails.remove(process);
-                  arrivalTime++;
-                  process3=process;
-
+                 if(!remainingProcess.contains(process))
+                 {
+                remainingProcess.add(process);
+                  }
+                   arrivalTime++;
+                //   process3=process;
+               
             }else 
             {
-                burstTime=process3.burstTime;
-                remainingTime=burstTime-timeUnit;
-            process3.burstTime=remainingTime;
-                turnAroundTime=remainingTime-process.arrivalTime;
-                //  System.out.println("hey the process executed is: "+process.pid);  
-                 processNo.add(process.pid);
-                 srtnSequence.add(process);
-                  processDetails.remove(process);
-                  arrivalTime++;
+                
+                if(!remainingProcess.isEmpty() )
+                {
+                      remainingProcess.sort((p1, p2) ->
+    Integer.compare(p1.burstTime, p2.burstTime)
+
+);
+
+                    
+                }
+                 Process process2=null;
+                if(!remainingProcess.isEmpty())
+            
+            {        process2=remainingProcess.get(0);
+            
+                                 }                     burstTime=process2.burstTime;
+                      remainingTime=burstTime-timeUnit;
+                      if(remainingTime==0)
+            {
+                completedProcessIndicator++;
+                completedProcess.add(process2);
+                System.out.println("hey this process completed at ct: "+arrivalTime+"id: "+process2.pid+" and cl size: "+completedProcess);
+                remainingProcess.remove(process2);
+
+            }
+
+
+                
+
+            //     burstTime=process3.burstTime;
+            //     remainingTime=burstTime-timeUnit;
+             process2.burstTime=remainingTime;
+                turnAroundTime=remainingTime-process2.arrivalTime;
+            //     //  System.out.println("hey the process executed is: "+process.pid);  
+                  processNo.add(process2.pid);
+                  srtnSequence.add(process2);
+            //       processDetails.remove(process);
+               arrivalTime++;
                   
                 
             }
@@ -194,10 +256,11 @@ while(iterator.hasNext())
         tat.add(turnAroundTime);
 wt.add(waitingTime);
         
-        burstTimeAl.add(remainingTime);
+        burstTimeAl.add(arrivalTime);
 
 
     }
+}
      Double totalWt=0.0;
     for(int  num:wt)
     {
