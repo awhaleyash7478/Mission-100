@@ -21,9 +21,7 @@ System.out.println("========================================");
 
 System.out.println("1. FCFS  - First Come First Serve");
 System.out.println("2. SJF   - Shortest Job First");
-System.out.println("3. SRTF  - Shortest Remaining Time First");
-System.out.println("4. Priority Scheduling");
-System.out.println("5. Round Robin");
+
 
 System.out.println("========================================");
 System.out.print("Enter your choice: ");
@@ -41,9 +39,7 @@ switch(choice)
         break;
     case 2:
         new SJF(sc, processCreation).algoDetails();
-    case 3:
-        new SRTN(sc, processCreation).algoDetails();
-        break;   
+    
 default:
         System.out.println("Invalid choice");
         continue;
