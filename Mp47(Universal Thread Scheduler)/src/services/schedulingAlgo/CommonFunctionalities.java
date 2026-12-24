@@ -57,7 +57,7 @@ public class CommonFunctionalities {
         for (Process p : processDetails) {
 
             completionTime = burstTimeAl.get(i);
-
+           
             turnAroundTime = tat.get(i);
             waitingTime = wt.get(i);
             i++;

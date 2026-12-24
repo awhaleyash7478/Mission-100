@@ -39,22 +39,8 @@ public class Dashboard {
             System.out.println("║                                                            ║");
             System.out.println("║   SCHEDULING OPERATIONS                                    ║");
             System.out.println("║   7. Select Scheduling Algorithm                           ║");
-            System.out.println("║   8. Execute Selected Algorithm                            ║");
-            System.out.println("║   9. Compare All Algorithms                                ║");
-            System.out.println("║                                                            ║");
-            System.out.println("║   ANALYSIS & REPORTS                                       ║");
-            System.out.println("║  10. View Gantt Chart                                      ║");
-            System.out.println("║  11. View Process Execution Details                        ║");
-            System.out.println("║  12. View Performance Report                               ║");
-            System.out.println("║  13. View Algorithm Comparison Report                      ║");
-            System.out.println("║                                                            ║");
-            System.out.println("║   SYSTEM                                                   ║");
-            System.out.println("║  14. Configure Simulation Settings                         ║");
-            System.out.println("║  15. Save Simulation                                       ║");
-            System.out.println("║  16. Load Simulation                                       ║");
-            System.out.println("║  17. Reset Simulation                                      ║");
-            System.out.println("║  18. About & Help                                          ║");
-            System.out.println("║  19. Exit                                                  ║");
+                                                  
+            System.out.println("║  8. Exit                                                  ║");
             System.out.println("║                                                            ║");
             System.out.println("╚════════════════════════════════════════════════════════════╝");
   manageChoices();
@@ -97,6 +83,9 @@ public class Dashboard {
             case 7:
                 new AlgorithmSelection(sc,processCreation).selectAlgo();
                 break;
+            case 8:
+                return ;
+                
         
             default:
                 System.out.println("Invalid choice");
